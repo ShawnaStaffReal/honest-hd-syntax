@@ -14,7 +14,7 @@ Keyword-shaped identifiers (a function named `on`, the `set<...>` type) are hand
 
 ## Install
 
-    ext install staffsolutions.honest-hd-syntax
+    ext install StaffSolutionsLLC.honest-hd-syntax
 
 Then open any `.hd` file.
 

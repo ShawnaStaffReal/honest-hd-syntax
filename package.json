@@ -3,7 +3,7 @@
   "displayName": "Honest .hd Syntax",
   "description": "Syntax highlighting for Honest Framework .hd architecture declarations.",
   "version": "0.1.0",
-  "publisher": "staffsolutions",
+  "publisher": "StaffSolutionsLLC",
   "license": "MIT",
   "engines": {
     "vscode": "^1.80.0"
