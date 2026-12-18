@@ -1,0 +1,4 @@
+sample/**
+*.vsix
+node_modules/**
+.git/**

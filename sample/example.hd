@@ -1,0 +1,37 @@
+# A sample declaration exercising every construct the grammar knows.
+module honest-observe
+  layer core
+  version "1.4.0"
+  note "Builds and appends canonical events to the append-only event log."
+
+  env HONEST_EVENT_DB : str | Absent note "Path to the event store; Absent means emit is a no-op."
+  inputs = { "clock": "wall time for timestamps", "random": "UUID v7 entropy" }
+  outputs = { "database:given" }
+  store schema_cache = event_log_schema "Schema is pure and read on every emit."
+
+  type Event = { id: str  aggregate_id: str  sequence: int  payload: dict<str, any> }
+  type Node = foreign "tree_sitter.Node"
+  type WriteOutcome = { ok: bool  detail: str } note "What append_event hands back."
+  set Severity = { "info", "warn": "needs a look", "error" }
+  vocabulary EventKind = { created, updated, deleted }
+  dispatch on_kind = { "created" -> handle_created from created_view, "deleted" -> handle_deleted }
+  surfaces page = [ "header" as header, "alerts" as div ]
+
+  reader fn next_sequence : (aggregate_id: str, conn: any) -> int | SequenceReadFailed awaited side_effect reads "database:given"
+  boundary_out fn append_event : (event: Event, schema: any, conn: any) -> WriteOutcome awaited side_effect writes "database:given" note "Writes one envelope and commits."
+  orchestrator fn run_emit : (event_type: str, payload: dict<str, any>) -> Event | Fault invokes next_sequence, append_event raises emit_failed, "alert.delivery_failed"
+  fn grammar_for_path : (path: str) -> str | ParseFailure pure_call "honest-parse-language.language_of"
+  edge fn summarize : (events: list<Event>) -> set<str>
+  boundary_in fn build_context : (source: bytes, path: str, rule_config: RuleConfig) -> CheckContext | ParseFailure invokes context_from_source
+
+  chain emit_path = run_emit -> next_sequence -> append_event note "The emit pipeline."
+  ordered_path parse_once = [ read_source whole, advance_parse fills { tree, source } from progress.value ]
+  example first_event of emit_path = "an empty log gets sequence 0"
+  expose machine emit_state
+  route "/events" as "Event log" -> list_events
+  entry "@app.get" -> list_events
+  html_attr "data-event-id" "the event row's id"
+
+rule HC-R002 on honest-check = "The declaration is named, not found."
+actor Advisor
+flow review in advisors = open_book -> inspect -> mark_reviewed

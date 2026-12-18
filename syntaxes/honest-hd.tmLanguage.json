@@ -1,0 +1,339 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Honest HD",
+  "scopeName": "source.honest-hd",
+  "fileTypes": [
+    "hd"
+  ],
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#note"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#declarations"
+    },
+    {
+      "include": "#annotations"
+    },
+    {
+      "include": "#params"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#operators"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.honest-hd"
+    },
+    "note": {
+      "patterns": [
+        {
+          "begin": "\\b(note)\\s+(\\\")",
+          "end": "\\\"",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.note.honest-hd"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.honest-hd"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.honest-hd"
+            }
+          },
+          "contentName": "comment.block.documentation.note.honest-hd",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.honest-hd"
+            }
+          ]
+        },
+        {
+          "begin": "\\b(note)\\s+(')",
+          "end": "'",
+          "beginCaptures": {
+            "1": {
+              "name": "keyword.other.note.honest-hd"
+            },
+            "2": {
+              "name": "punctuation.definition.string.begin.honest-hd"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.string.end.honest-hd"
+            }
+          },
+          "contentName": "comment.block.documentation.note.honest-hd",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.honest-hd"
+            }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.honest-hd",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.honest-hd"
+            }
+          ]
+        },
+        {
+          "begin": "'",
+          "end": "'",
+          "name": "string.quoted.single.honest-hd",
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.honest-hd"
+            }
+          ]
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "^\\s*(module)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.module.honest-hd"
+            },
+            "2": {
+              "name": "entity.name.namespace.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(?:(boundary_in|boundary_out|reader|orchestrator|edge)\\s+)?(fn)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.modifier.role.honest-hd"
+            },
+            "2": {
+              "name": "storage.type.function.honest-hd"
+            },
+            "3": {
+              "name": "entity.name.function.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(type|set|vocabulary|dispatch|chain|ordered_path|surfaces|store)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "entity.name.type.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(env)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "variable.other.constant.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(layer)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "variable.other.constant.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(example)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)\\s+(of)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "entity.name.function.honest-hd"
+            },
+            "3": {
+              "name": "keyword.other.honest-hd"
+            },
+            "4": {
+              "name": "entity.name.type.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(expose)\\s+(machine|schema|component|provider|gate)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "constant.language.honest-hd"
+            },
+            "3": {
+              "name": "entity.name.type.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(rule)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)(?:\\s+(on)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "constant.other.rule-id.honest-hd"
+            },
+            "3": {
+              "name": "keyword.other.honest-hd"
+            },
+            "4": {
+              "name": "entity.name.namespace.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(flow)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)\\s+(in)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "entity.name.type.honest-hd"
+            },
+            "3": {
+              "name": "keyword.other.honest-hd"
+            },
+            "4": {
+              "name": "entity.name.namespace.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(actor)\\s+([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            },
+            "2": {
+              "name": "entity.name.type.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(version|inputs|outputs|route|entry|html_attr)\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "\\b(as|from|of|fills|whole)\\b(?!\\s*:)",
+          "name": "keyword.other.honest-hd"
+        },
+        {
+          "match": "(?<==)\\s*(foreign)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.other.foreign.honest-hd"
+            }
+          }
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "match": "\\b(side_effect)\\s+(reads_writes|reads|writes)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.other.annotation.honest-hd"
+            },
+            "2": {
+              "name": "constant.language.direction.honest-hd"
+            }
+          }
+        },
+        {
+          "match": "\\b(invokes|raises|pure_call|awaited)\\b(?!\\s*:)",
+          "name": "keyword.other.annotation.honest-hd"
+        }
+      ]
+    },
+    "params": {
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*(?:-[a-zA-Z0-9_]+)*)(?=:(?!:))",
+      "captures": {
+        "1": {
+          "name": "variable.parameter.honest-hd"
+        }
+      }
+    },
+    "types": {
+      "patterns": [
+        {
+          "match": "\\b(str|int|float|bool|bytes|list|dict|set|tuple|any|NOTHING|None)\\b",
+          "name": "support.type.primitive.honest-hd"
+        },
+        {
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b",
+          "name": "entity.name.type.honest-hd"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "match": "->",
+          "name": "keyword.operator.arrow.honest-hd"
+        },
+        {
+          "match": "\\|",
+          "name": "keyword.operator.union.honest-hd"
+        },
+        {
+          "match": "=",
+          "name": "keyword.operator.assignment.honest-hd"
+        },
+        {
+          "match": "[:,]",
+          "name": "punctuation.separator.honest-hd"
+        },
+        {
+          "match": "[{}\\[\\]()<>]",
+          "name": "punctuation.bracket.honest-hd"
+        }
+      ]
+    }
+  }
+}

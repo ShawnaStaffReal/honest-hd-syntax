@@ -1,0 +1,54 @@
+{
+  "name": "honest-hd-syntax",
+  "displayName": "Honest .hd Syntax",
+  "description": "Syntax highlighting for Honest Framework .hd architecture declarations.",
+  "version": "0.1.0",
+  "publisher": "staffsolutions",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "honest-hd",
+        "aliases": [
+          "Honest HD",
+          "hd"
+        ],
+        "extensions": [
+          ".hd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "honest-hd",
+        "scopeName": "source.honest-hd",
+        "path": "./syntaxes/honest-hd.tmLanguage.json"
+      }
+    ]
+  },
+  "author": {
+    "name": "Staff Solutions LLC"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShawnaStaffReal/honest-hd-syntax.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShawnaStaffReal/honest-hd-syntax/issues"
+  },
+  "homepage": "https://github.com/ShawnaStaffReal/honest-hd-syntax#readme",
+  "keywords": [
+    "honest",
+    "honest-framework",
+    "hd",
+    "syntax",
+    "tmLanguage"
+  ]
+}
